@@ -863,6 +863,11 @@ body {
   padding: 0 1.5rem;
   align-items: center;
 
+  /* Keep the title below the header logo on tablets and small laptops */
+  @media screen and (width >= 768px) {
+    margin-top: 10rem;
+  }
+
   @media screen and (width >= 1200px) {
     margin: 10rem 15rem 3rem 5rem;
   }
