@@ -333,8 +333,13 @@ function errorMessage(what, error) {
 const savedFiles = {};
 async function getSavedResults(file, country) {
   if (!savedFiles[file]) {
-    // Load each file only once; if it can't load, just use the API instead
-    savedFiles[file] = getJSON(file).catch(() => ({}));
+    // Load each file only once. If it can't load, use the API this time,
+    // and forget the failure so the next search tries the file again.
+    savedFiles[file] = getJSON(file).catch((error) => {
+      console.error(error);
+      savedFiles[file] = undefined;
+      return {};
+    });
   }
   const saved = await savedFiles[file];
   return saved?.[country];
