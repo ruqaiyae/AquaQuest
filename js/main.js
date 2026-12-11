@@ -280,12 +280,57 @@ async function getJSON(url, options) {
   if (!response.ok) throw new HttpError(response.status);
   return await response.json();
 }
-// The friendly message to show in a table when its request failed
-function errorMessage(what) {
+// The friendly message to show in a table when its request failed.
+// RapidAPI answers 429 when the free plan's request limit is used up.
+function errorMessage(what, error) {
+  if (error instanceof HttpError && error.status === 429) {
+    return 'Live data limit reached for today. Try one of the popular countries.';
+  }
   return `${what} couldn't be loaded right now. Please try again later.`;
+}
+// Saved results for popular countries live in the repo (data/*.json), so
+// those countries never use up the free API requests
+const savedFiles = {};
+async function getSavedResults(file, country) {
+  if (!savedFiles[file]) {
+    // Load each file only once; if it can't load, just use the API instead
+    savedFiles[file] = getJSON(file).catch(() => ({}));
+  }
+  const saved = await savedFiles[file];
+  return saved?.[country];
+}
+// Each visitor's browser also remembers results it already fetched for a
+// week, so searching the same country again doesn't use another request
+const browserCacheDays = 7;
+function readBrowserCache(key) {
+  try {
+    const stored = localStorage.getItem(key);
+    if (!stored) return undefined;
+    const entry = JSON.parse(stored);
+    const ageInDays = (Date.now() - entry.savedAt) / (1000 * 60 * 60 * 24);
+    if (ageInDays > browserCacheDays || !Array.isArray(entry.items)) {
+      return undefined;
+    }
+    return entry.items;
+  } catch {
+    return undefined;
+  }
+}
+function writeBrowserCache(key, items) {
+  try {
+    localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), items }));
+  } catch {
+    // Storage can be full or turned off; the site still works without it
+  }
 }
 // Request the dive sites for a country from the API
 async function getDiveSites(country) {
+  // 1. Saved in the repo? 2. Already in this browser? 3. Ask the API.
+  const saved = await getSavedResults('data/dive-sites.json', country);
+  if (saved) return saved;
+  const cacheKey = `aquaquest-sites-${country}`;
+  const cached = readBrowserCache(cacheKey);
+  if (cached) return cached;
   const url = `https://world-scuba-diving-sites-api.p.rapidapi.com/divesites?query=${encodeURIComponent(country)}`;
   const options = {
     method: 'GET',
@@ -298,10 +343,24 @@ async function getDiveSites(country) {
   if (!result || !Array.isArray(result.data)) {
     throw new Error('Dive sites response had no data');
   }
-  return result.data;
+  // Only the first 10 are shown, so only those are remembered
+  const diveSites = result.data.slice(0, 10).map((site) => ({
+    name: site.name,
+    ocean: site.ocean,
+    location: site.location,
+    region: site.region,
+  }));
+  writeBrowserCache(cacheKey, diveSites);
+  return diveSites;
 }
 // Request the dive centers for a country from the API
 async function getDiveCenters(country) {
+  // 1. Saved in the repo? 2. Already in this browser? 3. Ask the API.
+  const saved = await getSavedResults('data/dive-centers.json', country);
+  if (saved) return saved;
+  const cacheKey = `aquaquest-centers-${country}`;
+  const cached = readBrowserCache(cacheKey);
+  if (cached) return cached;
   const url = `https://world-dive-centres-api.p.rapidapi.com/divecentres?query=${encodeURIComponent(country)}`;
   const options = {
     method: 'GET',
@@ -314,7 +373,14 @@ async function getDiveCenters(country) {
   if (!result || !Array.isArray(result.data)) {
     throw new Error('Dive centers response had no data');
   }
-  return result.data;
+  // Only the first 10 are shown, so only those are remembered
+  const diveCenters = result.data.slice(0, 10).map((center) => ({
+    name: center.name,
+    location: center.location,
+    type: center.type,
+  }));
+  writeBrowserCache(cacheKey, diveCenters);
+  return diveCenters;
 }
 // Load the dive sites and show them, or show a message if it fails
 async function loadDiveSites(country) {
@@ -325,7 +391,7 @@ async function loadDiveSites(country) {
   } catch (error) {
     console.error(error);
     if (country !== latestCountry) return;
-    showTableMessage($siteTbody, 4, errorMessage('Dive sites'));
+    showTableMessage($siteTbody, 4, errorMessage('Dive sites', error));
   }
 }
 // Load the dive centers and show them, or show a message if it fails
@@ -337,7 +403,7 @@ async function loadDiveCenters(country) {
   } catch (error) {
     console.error(error);
     if (country !== latestCountry) return;
-    showTableMessage($centerTbody, 3, errorMessage('Dive centers'));
+    showTableMessage($centerTbody, 3, errorMessage('Dive centers', error));
   }
 }
 // Fill the dive sites table

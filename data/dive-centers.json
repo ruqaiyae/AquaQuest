@@ -1,0 +1,210 @@
+{
+  "Egypt": [
+    {
+      "name": "Anthias Divers",
+      "location": "Sharm El Sheikh, S. Sinai, Egypt",
+      "type": "PADI 5 Star IDC Resort"
+    },
+    {
+      "name": "Desert Divers Co. Ltd",
+      "location": "Dahab, South Sinai, Egypt",
+      "type": "PADI 5 Star Dive Resort"
+    },
+    {
+      "name": "Euro-Divers Utopia Beach",
+      "location": "El Quseir, Red Sea, Egypt",
+      "type": "PADI 5 Star Dive Center"
+    },
+    {
+      "name": "C-Forum Menadive",
+      "location": "Port Safaga, Egypt",
+      "type": "SDI Dive Shop"
+    },
+    {
+      "name": "Octopus Divers",
+      "location": "Dahab, Egypt",
+      "type": "PADI Resort"
+    },
+    {
+      "name": "Daniela Diving Center",
+      "location": "Dahab, Egypt",
+      "type": "PADI 5 Star Dive Resort"
+    },
+    {
+      "name": "Seven Heaven Divers",
+      "location": "Dahab, South Sinai, Egypt",
+      "type": "PADI 5 Star IDC"
+    },
+    {
+      "name": "Sunsplash Divers",
+      "location": "Dahab, South Sinai, Egypt",
+      "type": "PADI Resort"
+    },
+    {
+      "name": "Mr Diver Red Sea",
+      "location": "Nama Bay, Egypt",
+      "type": "PADI Resort"
+    },
+    {
+      "name": "Orca Dive Club Hamata",
+      "location": "Hamata, Red Sea, Egypt",
+      "type": "PADI Resort"
+    }
+  ],
+  "Indonesia": [
+    {
+      "name": "Froggies Divers",
+      "location": "Bunaken, Indonesia",
+      "type": "PADI Resort"
+    },
+    {
+      "name": "Komodo Resort & Sebayur Diving",
+      "location": "Komodo, Indonesia",
+      "type": "PADI 5 Star Dive Resort"
+    },
+    {
+      "name": "Blue Marine Dive Resort",
+      "location": "Gili Air, Indonesia",
+      "type": "PADI 5 Star Dive Center"
+    },
+    {
+      "name": "critters@LembehResort",
+      "location": "Lembeh, Indonesia",
+      "type": "PADI 5 Star Dive Resort"
+    },
+    {
+      "name": "Papua Diving - Sorido Bay",
+      "location": "Raja Ampat, Indonesia",
+      "type": "PADI 5 Star Dive Resort"
+    },
+    {
+      "name": "Scuba Center Asia",
+      "location": "Nusa Lembongan, Indonesia",
+      "type": "PADI 5 Star IDC Resort"
+    },
+    {
+      "name": "Sanctum Exploration",
+      "location": "Kota Denpasar, Indonesia",
+      "type": "PADI Dive Center"
+    },
+    {
+      "name": "Meridian Adventure Dive",
+      "location": "Raja Ampat, Indonesia",
+      "type": "PADI 5 Star Dive Resort"
+    },
+    {
+      "name": "S/Y Indo Siren",
+      "location": "Lob, Indonesia",
+      "type": "PADI Resort"
+    },
+    {
+      "name": "Dragon Dive Komodo",
+      "location": "Komodo, Indonesia",
+      "type": "PADI 5 Star IDC"
+    }
+  ],
+  "Philippines": [
+    {
+      "name": "Seaquest Dive Center",
+      "location": "Moalboal, Philippines",
+      "type": "PADI 5 Star Dive Resort"
+    },
+    {
+      "name": "Mariposa Diving@Pandan Island",
+      "location": "Sablayan, Philippines",
+      "type": "SSI Dive Resort"
+    },
+    {
+      "name": "Savedra Dive Center",
+      "location": "Moalboal, Philippines",
+      "type": "PADI 5 Star CDC"
+    },
+    {
+      "name": "Amigos Dive Center",
+      "location": "Moalboal, Philippines",
+      "type": "PADI 5 Star Dive Center"
+    },
+    {
+      "name": "Malapascua - Exotic Island Dive Resort",
+      "location": "Cebu, Philippines",
+      "type": "PADI 5 Star IDC Resort"
+    },
+    {
+      "name": "Nirvana bamboo dive resort",
+      "location": "Moalboal, Philippines",
+      "type": "SDI Dive Shop"
+    },
+    {
+      "name": "GO2DIVE dive resort",
+      "location": "Panglao, Philippines",
+      "type": "SSI Dive Resort"
+    },
+    {
+      "name": "SEAMUS BEACH RESORT",
+      "location": "Northern Samar, Philippines",
+      "type": "SSI Dive Resort"
+    },
+    {
+      "name": "Subic Scuba",
+      "location": "Subic Bay, Philippines",
+      "type": "PADI Dive Center"
+    },
+    {
+      "name": "E&amp;Z Diving Center",
+      "location": "Lapu-lapu City, Philippines",
+      "type": "SSI Dive Resort"
+    }
+  ],
+  "Australia": [
+    {
+      "name": "Kiana Sail and Dive",
+      "location": "Airlie Beach, Australia",
+      "type": "PADI Dive Boat"
+    },
+    {
+      "name": "James Cook University",
+      "location": "Townsville, Australia",
+      "type": "PADI Dive Center"
+    },
+    {
+      "name": "Ocean Rafting",
+      "location": "Airlie Beach, Australia",
+      "type": "PADI Resort"
+    },
+    {
+      "name": "Lets Go Adventures",
+      "location": "Nelson Bay, Australia",
+      "type": "PADI 5 Star IDC"
+    },
+    {
+      "name": "Dive Lord Howe",
+      "location": "South West Rocks, Australia",
+      "type": "Padi Dive Resort"
+    },
+    {
+      "name": "Soulmate Charters",
+      "location": "Mandurah, Australia",
+      "type": "PADI Dive Boat"
+    },
+    {
+      "name": "Go Dive",
+      "location": "Hobart, Australia",
+      "type": "PADI 5 Star Dive Center"
+    },
+    {
+      "name": "Gold Coast Dive Adventures",
+      "location": "Gold Coast, Australia",
+      "type": "PADI Dive Center"
+    },
+    {
+      "name": "Warrnambool Diving",
+      "location": "Warrnambool, Australia",
+      "type": "PADI Dive Center"
+    },
+    {
+      "name": "Scuba IQ",
+      "location": "Port Douglas, Australia",
+      "type": "PADI Resort"
+    }
+  ]
+}
