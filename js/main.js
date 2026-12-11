@@ -219,87 +219,90 @@ if (!$select) throw new Error('$select query failed');
 $form.addEventListener('submit', (event) => {
   event.preventDefault();
   const selectedCountry = $select.value;
-  // Execute the async function to perform the fetch operation
+  // Start loading the dive sites, dive centers and weather
   fetchData(selectedCountry);
   const $tip = document.querySelector('.dive-center-tip');
   if (!$tip) throw new Error('$tip query failed.');
   $tip.classList.remove('hidden');
 });
-// Define an asynchronous function to fetch data
-async function fetchData(country) {
-  // Define parameters for Dive Sites Fetch request
-  const urlDiveSites = `https://world-scuba-diving-sites-api.p.rapidapi.com/divesites?query=${country}`;
-  const optionsDiveSites = {
+// Query the three table bodies once so every function below can use them
+const $siteTbody = document.querySelector('.site-tbody');
+const $centerTbody = document.querySelector('.center-tbody');
+const $weatherTbody = document.querySelector('.weather-tbody');
+if (!$siteTbody) throw new Error('$siteTbody query failed');
+if (!$centerTbody) throw new Error('$centerTbody query failed');
+if (!$weatherTbody) throw new Error('$weatherTbody query failed');
+// Remember which country was asked for last, so a slow reply for an
+// earlier search can't replace the results of a newer one
+let latestCountry = '';
+// Show loading messages, then load the three tables at the same time
+function fetchData(country) {
+  latestCountry = country;
+  // "Country" is still selected: show the placeholders and don't call any API
+  if (country === 'default') {
+    showTableMessage(
+      $siteTbody,
+      4,
+      'Select a country to view Dive Sites Information',
+    );
+    showTableMessage(
+      $centerTbody,
+      3,
+      'Select a country to view Dive Centers Information',
+    );
+    showTableMessage(
+      $weatherTbody,
+      7,
+      'Select a country to view Weather Information',
+    );
+    return;
+  }
+  showTableMessage($siteTbody, 4, 'Loading dive sites...');
+  showTableMessage($centerTbody, 3, 'Loading dive centers...');
+  showTableMessage($weatherTbody, 7, 'Loading weather...');
+  // These are not awaited one after another, so a slow dive centers
+  // request no longer holds up the dive sites or the weather
+  loadDiveSites(country);
+  loadDiveCenters(country);
+  loadWeather(country);
+}
+// An error that remembers the HTTP status code (for example 429)
+class HttpError extends Error {
+  status;
+  constructor(status) {
+    super(`HTTP error! Status: ${status}`);
+    this.status = status;
+  }
+}
+// Fetch a URL and return the JSON, or throw an HttpError if it failed
+async function getJSON(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) throw new HttpError(response.status);
+  return await response.json();
+}
+// The friendly message to show in a table when its request failed
+function errorMessage(what) {
+  return `${what} couldn't be loaded right now. Please try again later.`;
+}
+// Request the dive sites for a country from the API
+async function getDiveSites(country) {
+  const url = `https://world-scuba-diving-sites-api.p.rapidapi.com/divesites?query=${encodeURIComponent(country)}`;
+  const options = {
     method: 'GET',
     headers: {
       'x-rapidapi-key': '19049dc8b8mshabc64b184d913e7p119f99jsnc1edc9cdf914',
       'x-rapidapi-host': 'world-scuba-diving-sites-api.p.rapidapi.com',
     },
   };
-  try {
-    // Initiate a fetch request and await its response
-    const sitesFetch = await fetch(urlDiveSites, optionsDiveSites);
-    // Ensure the response status indicates success
-    if (!sitesFetch.ok) {
-      // If the status code is not in the successful range, throw an error
-      throw new Error(`HTTP error! Status: ${sitesFetch.status}`);
-    }
-    // Await the parsing of the response body as JSON
-    const result = await sitesFetch.json();
-    // Access Dive Site data
-    const diveSitesData = result.data;
-    // Query the site-table-body to append DOM tree
-    const $siteTbody = document.querySelector('.site-tbody');
-    if (!$siteTbody) throw new Error('$siteTbody query failed');
-    $siteTbody.textContent = '';
-    if (country === 'default') {
-      const $placeholderRow = document.createElement('tr');
-      const $placeholderText = document.createElement('td');
-      $placeholderText.setAttribute('colspan', '4');
-      $placeholderText.className = 'table-placeholder';
-      $placeholderText.textContent =
-        'Select a country to view Dive Sites Information';
-      $placeholderRow.appendChild($placeholderText);
-      $siteTbody.appendChild($placeholderRow);
-    }
-    // Access the first 10 or the total dive sites (whichever is lower)
-    const lastIndex = diveSitesData.length > 10 ? 10 : diveSitesData.length;
-    for (let i = 0; i < lastIndex; i++) {
-      const diveSites = {
-        name: diveSitesData[i].name,
-        ocean: diveSitesData[i].ocean,
-        location: diveSitesData[i].location,
-        region: diveSitesData[i].region,
-      };
-      // Create the DOM tree to successfully handle and output the object
-      const $tr = document.createElement('tr');
-      const $tdSiteName = document.createElement('td');
-      $tdSiteName.textContent = diveSites.name;
-      $tdSiteName.className = 'site-tbody-data border-left';
-      const $tdOcean = document.createElement('td');
-      $tdOcean.textContent = diveSites.ocean;
-      $tdOcean.className = 'site-tbody-data';
-      const $tdLocation = document.createElement('td');
-      $tdLocation.textContent = diveSites.location;
-      $tdLocation.className = 'site-tbody-data';
-      const $tdRegion = document.createElement('td');
-      $tdRegion.textContent = diveSites.region;
-      $tdRegion.className = 'site-tbody-data border-right';
-      if (i === lastIndex - 1) {
-        $tdSiteName.classList.add('border-bottom');
-        $tdOcean.classList.add('border-bottom');
-        $tdLocation.classList.add('border-bottom');
-        $tdRegion.classList.add('border-bottom');
-      }
-      $tr.append($tdSiteName, $tdOcean, $tdLocation, $tdRegion);
-      $siteTbody.appendChild($tr);
-    }
-  } catch (error) {
-    // Log any errors that arise during the fetch operation
-    console.error(error);
+  const result = await getJSON(url, options);
+  if (!result || !Array.isArray(result.data)) {
+    throw new Error('Dive sites response had no data');
   }
-  // Define parameters for Dive Centers fetch request
-  const urlDiveCenters = `https://world-dive-centres-api.p.rapidapi.com/divecentres?query=${country}`;
+  return result.data;
+}
+// Request the dive centers for a country from the API
+async function getDiveCenters(country) {
+  const url = `https://world-dive-centres-api.p.rapidapi.com/divecentres?query=${encodeURIComponent(country)}`;
   const options = {
     method: 'GET',
     headers: {
@@ -307,77 +310,121 @@ async function fetchData(country) {
       'x-rapidapi-host': 'world-dive-centres-api.p.rapidapi.com',
     },
   };
+  const result = await getJSON(url, options);
+  if (!result || !Array.isArray(result.data)) {
+    throw new Error('Dive centers response had no data');
+  }
+  return result.data;
+}
+// Load the dive sites and show them, or show a message if it fails
+async function loadDiveSites(country) {
   try {
-    // Initiate a fetch request and await its response
-    const centersFetch = await fetch(urlDiveCenters, options);
-    // Ensure the response status indicates success
-    if (!centersFetch.ok) {
-      // If the status code is not in the successful range, throw an error
-      throw new Error(`HTTP error! Status: ${centersFetch.status}`);
-    }
-    // Await the parsing of the response body as JSON
-    const result = await centersFetch.json();
-    // Access Dive Site data
-    const diveCentersData = result.data;
-    // Query the center-table-body to append DOM tree
-    const $centerTbody = document.querySelector('.center-tbody');
-    if (!$centerTbody) throw new Error('$siteTbody query failed');
-    $centerTbody.textContent = '';
-    if (country === 'default') {
-      const $placeholderRow = document.createElement('tr');
-      const $placeholderText = document.createElement('td');
-      $placeholderText.setAttribute('colspan', '3');
-      $placeholderText.className = 'table-placeholder';
-      $placeholderText.textContent =
-        'Select a country to view Dive Sites Information';
-      $placeholderRow.appendChild($placeholderText);
-      $centerTbody.appendChild($placeholderRow);
-    }
-    // Access the first 10 or the total dive sites (whichever is lower)
-    const lastIndex = diveCentersData.length > 10 ? 10 : diveCentersData.length;
-    for (let i = 0; i < lastIndex; i++) {
-      const diveCenters = {
-        name: diveCentersData[i].name,
-        location: diveCentersData[i].location,
-        type: diveCentersData[i].type,
-      };
-      // Create the DOM tree to successfully handle and output the object
-      const $tr = document.createElement('tr');
-      const $tdCenterName = document.createElement('td');
-      $tdCenterName.textContent = diveCenters.name;
-      $tdCenterName.className = 'center-tbody-data border-left';
-      const $tdLocation = document.createElement('td');
-      $tdLocation.textContent = diveCenters.location;
-      $tdLocation.className = 'center-tbody-data';
-      const $tdType = document.createElement('td');
-      $tdType.textContent = diveCenters.type;
-      $tdType.className = 'center-tbody-data border-right';
-      if (i === lastIndex - 1) {
-        $tdCenterName.classList.add('border-bottom');
-        $tdLocation.classList.add('border-bottom');
-        $tdType.classList.add('border-bottom');
-      }
-      $tr.append($tdCenterName, $tdLocation, $tdType);
-      $centerTbody.appendChild($tr);
-    }
+    const diveSitesData = await getDiveSites(country);
+    if (country !== latestCountry) return;
+    renderDiveSites(diveSitesData);
   } catch (error) {
     console.error(error);
+    if (country !== latestCountry) return;
+    showTableMessage($siteTbody, 4, errorMessage('Dive sites'));
   }
-  // Query the weather-table-body to append DOM tree
-  const $weatherTbody = document.querySelector('.weather-tbody');
+}
+// Load the dive centers and show them, or show a message if it fails
+async function loadDiveCenters(country) {
+  try {
+    const diveCentersData = await getDiveCenters(country);
+    if (country !== latestCountry) return;
+    renderDiveCenters(diveCentersData);
+  } catch (error) {
+    console.error(error);
+    if (country !== latestCountry) return;
+    showTableMessage($centerTbody, 3, errorMessage('Dive centers'));
+  }
+}
+// Fill the dive sites table
+function renderDiveSites(diveSitesData) {
+  if (!$siteTbody) throw new Error('$siteTbody query failed');
+  $siteTbody.textContent = '';
+  if (diveSitesData.length === 0) {
+    showTableMessage($siteTbody, 4, 'No dive sites found for this country.');
+    return;
+  }
+  // Access the first 10 or the total dive sites (whichever is lower)
+  const lastIndex = diveSitesData.length > 10 ? 10 : diveSitesData.length;
+  for (let i = 0; i < lastIndex; i++) {
+    const diveSites = {
+      name: diveSitesData[i].name,
+      ocean: diveSitesData[i].ocean,
+      location: diveSitesData[i].location,
+      region: diveSitesData[i].region,
+    };
+    // Create the DOM tree to successfully handle and output the object
+    const $tr = document.createElement('tr');
+    const $tdSiteName = document.createElement('td');
+    $tdSiteName.textContent = diveSites.name;
+    $tdSiteName.className = 'site-tbody-data border-left';
+    const $tdOcean = document.createElement('td');
+    $tdOcean.textContent = diveSites.ocean;
+    $tdOcean.className = 'site-tbody-data';
+    const $tdLocation = document.createElement('td');
+    $tdLocation.textContent = diveSites.location;
+    $tdLocation.className = 'site-tbody-data';
+    const $tdRegion = document.createElement('td');
+    $tdRegion.textContent = diveSites.region;
+    $tdRegion.className = 'site-tbody-data border-right';
+    if (i === lastIndex - 1) {
+      $tdSiteName.classList.add('border-bottom');
+      $tdOcean.classList.add('border-bottom');
+      $tdLocation.classList.add('border-bottom');
+      $tdRegion.classList.add('border-bottom');
+    }
+    $tr.append($tdSiteName, $tdOcean, $tdLocation, $tdRegion);
+    $siteTbody.appendChild($tr);
+  }
+}
+// Fill the dive centers table
+function renderDiveCenters(diveCentersData) {
+  if (!$centerTbody) throw new Error('$centerTbody query failed');
+  $centerTbody.textContent = '';
+  if (diveCentersData.length === 0) {
+    showTableMessage(
+      $centerTbody,
+      3,
+      'No dive centers found for this country.',
+    );
+    return;
+  }
+  // Access the first 10 or the total dive centers (whichever is lower)
+  const lastIndex = diveCentersData.length > 10 ? 10 : diveCentersData.length;
+  for (let i = 0; i < lastIndex; i++) {
+    const diveCenters = {
+      name: diveCentersData[i].name,
+      location: diveCentersData[i].location,
+      type: diveCentersData[i].type,
+    };
+    // Create the DOM tree to successfully handle and output the object
+    const $tr = document.createElement('tr');
+    const $tdCenterName = document.createElement('td');
+    $tdCenterName.textContent = diveCenters.name;
+    $tdCenterName.className = 'center-tbody-data border-left';
+    const $tdLocation = document.createElement('td');
+    $tdLocation.textContent = diveCenters.location;
+    $tdLocation.className = 'center-tbody-data';
+    const $tdType = document.createElement('td');
+    $tdType.textContent = diveCenters.type;
+    $tdType.className = 'center-tbody-data border-right';
+    if (i === lastIndex - 1) {
+      $tdCenterName.classList.add('border-bottom');
+      $tdLocation.classList.add('border-bottom');
+      $tdType.classList.add('border-bottom');
+    }
+    $tr.append($tdCenterName, $tdLocation, $tdType);
+    $centerTbody.appendChild($tr);
+  }
+}
+// Load the weather forecast and show it, or show a message if it fails
+async function loadWeather(country) {
   if (!$weatherTbody) throw new Error('$weatherTbody query failed');
   try {
-    $weatherTbody.textContent = '';
-    if (country === 'default') {
-      const $placeholderRow = document.createElement('tr');
-      const $placeholderText = document.createElement('td');
-      $placeholderText.setAttribute('colspan', '7');
-      $placeholderText.className = 'table-placeholder';
-      $placeholderText.textContent =
-        'Select a country to view Dive Sites Information';
-      $placeholderRow.appendChild($placeholderText);
-      $weatherTbody.appendChild($placeholderRow);
-    }
     // Turn the country name into coordinates (free, no key needed)
     const { lat, lng } = await getCoordinates(country);
     // Define parameter for Weather fetch request
@@ -403,6 +450,9 @@ async function fetchData(country) {
     const precipitation = weatherData.precipitation_sum;
     const windSpeed = weatherData.wind_speed_10m_max;
     const windGusts = weatherData.wind_gusts_10m_max;
+    // A newer search has started, so don't show these results
+    if (country !== latestCountry) return;
+    $weatherTbody.textContent = '';
     const weather = {
       date,
       minTemp,
@@ -492,6 +542,7 @@ async function fetchData(country) {
   } catch (error) {
     // Log the details for debugging, and tell the user in the table
     console.error(error);
+    if (country !== latestCountry) return;
     showTableMessage(
       $weatherTbody,
       7,
