@@ -363,13 +363,10 @@ async function fetchData(country) {
   } catch (error) {
     console.error(error);
   }
-  // Define parameters for Geocode fetch request
-  const apiKeyGeocode = 'AIzaSyB6fiptPxdTsjan6PcC1eWu2bWnHOjenKk';
-  const urlGeocode = 'https://maps.googleapis.com/maps/api/geocode/json';
+  // Query the weather-table-body to append DOM tree
+  const $weatherTbody = document.querySelector('.weather-tbody');
+  if (!$weatherTbody) throw new Error('$weatherTbody query failed');
   try {
-    // Query the center-table-body to append DOM tree
-    const $weatherTbody = document.querySelector('.weather-tbody');
-    if (!$weatherTbody) throw new Error('$weatherTbody query failed');
     $weatherTbody.textContent = '';
     if (country === 'default') {
       const $placeholderRow = document.createElement('tr');
@@ -381,20 +378,8 @@ async function fetchData(country) {
       $placeholderRow.appendChild($placeholderText);
       $weatherTbody.appendChild($placeholderRow);
     }
-    // Initiate a fetch request and await its response
-    const locationFetch = await fetch(
-      `${urlGeocode}?address=${country}&key=${apiKeyGeocode}`,
-    );
-    // Ensure the response status indicates success
-    if (!locationFetch.ok) {
-      // If the status code is not in the successful range, throw an error
-      throw new Error(`HTTP error! Status: ${locationFetch.status}`);
-    }
-    // Await the parsing of the response body as JSON
-    const locationResult = await locationFetch.json();
-    const geoLocation = locationResult.results[0].geometry.location;
-    const lat = geoLocation.lat;
-    const lng = geoLocation.lng;
+    // Turn the country name into coordinates (free, no key needed)
+    const { lat, lng } = await getCoordinates(country);
     // Define parameter for Weather fetch request
     const urlWeather = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&daily=temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max&timezone=auto&forecast_days=16`;
     // Initiate a fetch request and await its response
@@ -408,6 +393,9 @@ async function fetchData(country) {
     const result = await weatherFetch.json();
     // Access Weather data
     const weatherData = result.daily;
+    if (!weatherData || !Array.isArray(weatherData.time)) {
+      throw new Error('Weather response had no daily data');
+    }
     const date = weatherData.time;
     const minTemp = weatherData.temperature_2m_min;
     const maxTemp = weatherData.temperature_2m_max;
@@ -502,9 +490,60 @@ async function fetchData(country) {
       $trWeatherRow[i].appendChild($tdWindGusts);
     }
   } catch (error) {
-    // Log any errors that arise during the fetch operation
+    // Log the details for debugging, and tell the user in the table
     console.error(error);
+    showTableMessage(
+      $weatherTbody,
+      7,
+      "Weather couldn't be loaded right now. Please try again later.",
+    );
   }
+}
+// Some dropdown values are old or short names that the free geocoding
+// service doesn't recognise, so search for these names instead
+const geocodeNames = {
+  America: 'United States',
+  'Cape Verde': 'Cabo Verde',
+  'Czech Republic': 'Czechia',
+  'East Timor': 'Timor Leste',
+  'France Metropolitan': 'France',
+  'Holy See': 'Vatican City',
+  Korea: 'South Korea',
+  'Libyan Arab Jamahiriya': 'Libya',
+  Macedonia: 'North Macedonia',
+  Netherlands: 'Amsterdam',
+  'Netherlands Antilles': 'Curacao',
+  Turkey: 'Ankara',
+};
+// Use Open-Meteo's free geocoding API to turn a country name into coordinates
+async function getCoordinates(country) {
+  const searchName = geocodeNames[country] ?? country;
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(searchName)}&count=10&language=en&format=json`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Geocoding HTTP error! Status: ${response.status}`);
+  }
+  const result = await response.json();
+  const places = result.results;
+  if (!places || places.length === 0) {
+    throw new Error(`No coordinates found for ${country}`);
+  }
+  // Prefer a result that is a country (feature codes starting with "PCL"),
+  // otherwise use the best match (for example a capital city)
+  const place =
+    places.find((p) => p.feature_code?.startsWith('PCL')) ?? places[0];
+  return { lat: place.latitude, lng: place.longitude };
+}
+// Replace a table body's contents with a single message row
+function showTableMessage($tbody, colspan, message) {
+  $tbody.textContent = '';
+  const $row = document.createElement('tr');
+  const $cell = document.createElement('td');
+  $cell.setAttribute('colspan', String(colspan));
+  $cell.className = 'table-placeholder';
+  $cell.textContent = message;
+  $row.appendChild($cell);
+  $tbody.appendChild($row);
 }
 // Query img and placeholder img to update src
 const $imgURL = document.querySelector('#img-url');
