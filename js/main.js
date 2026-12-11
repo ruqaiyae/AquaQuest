@@ -715,6 +715,19 @@ const $imgURL = document.querySelector('#img-url');
 const $placeholderImg = document.querySelector('.placeholder-image');
 if (!$imgURL) throw new Error('$imgURL query failed.');
 if (!$placeholderImg) throw new Error('$placeholderImg query failed.');
+// If a photo URL can't be loaded, show the placeholder image instead of a
+// broken image icon
+const placeholderSrc = 'images/placeholder-image-square.jpg';
+function showPlaceholderOnError($img) {
+  $img.addEventListener('error', () => {
+    // Only swap once, in case the placeholder itself fails
+    if (!$img.getAttribute('src')?.endsWith(placeholderSrc)) {
+      $img.setAttribute('src', placeholderSrc);
+    }
+  });
+}
+// The photo preview in the dive log form
+showPlaceholderOnError($placeholderImg);
 // Add an event listener to update Photo URL
 $imgURL.addEventListener('input', (event) => {
   const $eventTarget = event.target;
@@ -794,6 +807,7 @@ function renderEntry(log) {
   const $imgContainer = document.createElement('div');
   $imgContainer.className = 'col-full flex justify';
   const $logImg = document.createElement('img');
+  showPlaceholderOnError($logImg);
   $logImg.setAttribute('src', log.imgURL);
   $logImg.setAttribute('alt', 'log-img');
   $logImg.className = 'log-image';
