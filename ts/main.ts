@@ -746,7 +746,7 @@ async function loadWeather(country: string): Promise<void> {
     for (let i = 0; i < weather.minTemp.length; i++) {
       const $tdMinTemp = document.createElement('td');
       $tdMinTemp.className = 'weather-tbody-data';
-      $tdMinTemp.textContent = String(weather.minTemp[i]);
+      $tdMinTemp.textContent = weatherValue(weather.minTemp[i]);
 
       if (i === weather.minTemp.length - 1) {
         $tdMinTemp.classList.add('border-bottom');
@@ -759,7 +759,7 @@ async function loadWeather(country: string): Promise<void> {
     for (let i = 0; i < weather.maxTemp.length; i++) {
       const $tdMaxTemp = document.createElement('td');
       $tdMaxTemp.className = 'weather-tbody-data';
-      $tdMaxTemp.textContent = String(weather.maxTemp[i]);
+      $tdMaxTemp.textContent = weatherValue(weather.maxTemp[i]);
 
       if (i === weather.maxTemp.length - 1) {
         $tdMaxTemp.classList.add('border-bottom');
@@ -772,7 +772,7 @@ async function loadWeather(country: string): Promise<void> {
     for (let i = 0; i < weather.uvIndex.length; i++) {
       const $tdUVindex = document.createElement('td');
       $tdUVindex.className = 'weather-tbody-data';
-      $tdUVindex.textContent = String(weather.uvIndex[i]);
+      $tdUVindex.textContent = weatherValue(weather.uvIndex[i]);
 
       if (i === weather.uvIndex.length - 1) {
         $tdUVindex.classList.add('border-bottom');
@@ -785,7 +785,7 @@ async function loadWeather(country: string): Promise<void> {
     for (let i = 0; i < weather.precipitation.length; i++) {
       const $tdPrecipitation = document.createElement('td');
       $tdPrecipitation.className = 'weather-tbody-data';
-      $tdPrecipitation.textContent = String(weather.precipitation[i]);
+      $tdPrecipitation.textContent = weatherValue(weather.precipitation[i]);
 
       if (i === weather.uvIndex.length - 1) {
         $tdPrecipitation.classList.add('border-bottom');
@@ -798,7 +798,7 @@ async function loadWeather(country: string): Promise<void> {
     for (let i = 0; i < weather.windSpeed.length; i++) {
       const $tdWindSpeed = document.createElement('td');
       $tdWindSpeed.className = 'weather-tbody-data';
-      $tdWindSpeed.textContent = String(weather.windSpeed[i]);
+      $tdWindSpeed.textContent = weatherValue(weather.windSpeed[i]);
 
       if (i === weather.uvIndex.length - 1) {
         $tdWindSpeed.classList.add('border-bottom');
@@ -811,7 +811,7 @@ async function loadWeather(country: string): Promise<void> {
     for (let i = 0; i < weather.windGusts.length; i++) {
       const $tdWindGusts = document.createElement('td');
       $tdWindGusts.className = 'weather-tbody-data border-right';
-      $tdWindGusts.textContent = String(weather.windGusts[i]);
+      $tdWindGusts.textContent = weatherValue(weather.windGusts[i]);
 
       if (i === weather.uvIndex.length - 1) {
         $tdWindGusts.classList.add('border-bottom');
@@ -829,6 +829,12 @@ async function loadWeather(country: string): Promise<void> {
       "Weather couldn't be loaded right now. Please try again later.",
     );
   }
+}
+
+// Open-Meteo sometimes has no value for a day (often the last one), so
+// show "N/A" instead of the word "null"
+function weatherValue(value: number | null | undefined): string {
+  return value === null || value === undefined ? 'N/A' : String(value);
 }
 
 // Some dropdown values are old or short names that the free geocoding
