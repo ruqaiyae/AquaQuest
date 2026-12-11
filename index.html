@@ -330,7 +330,9 @@
       <form class="flex justify country-form">
         <div>
           <select name="country" id="country" class="country-select cursor">
-            <option value="default">Country</option>
+            <!-- Placeholder: shown in the box until a country is chosen, but
+                 disabled and hidden so it can't be picked from the list -->
+            <option value="default" disabled selected hidden>Country</option>
             <!-- Popular countries have saved results in data/*.json, so they
                  always work, even when the free API limit is reached -->
             <optgroup label="Popular countries">
