@@ -57,12 +57,59 @@ function swapView(eventTarget: HTMLAnchorElement): void {
       $view[i].classList.add('hidden');
     }
   } else if (eventTarget === $userIcon) {
-    $heartIcon?.classList.remove('hidden');
-    for (let i = 0; i < $view.length; i++) {
+    // There are no accounts yet, so the profile icon opens "Page coming soon"
+    showView('coming-soon-page');
+  }
+}
+
+// Show one page (view) by its data-view name, hide the others, and
+// highlight the matching nav element if there is one
+function showView(viewName: string): void {
+  for (let i = 0; i < $view.length; i++) {
+    if ($view[i].getAttribute('data-view') === viewName) {
+      $view[i].classList.remove('hidden');
+    } else {
       $view[i].classList.add('hidden');
     }
   }
+  for (let i = 0; i < $navElement.length; i++) {
+    const $nav = $navElement[i] as HTMLElement;
+    if ($nav.dataset.view === viewName) {
+      $nav.classList.add('active-nav-element');
+    } else {
+      $nav.classList.remove('active-nav-element');
+    }
+  }
+  if (viewName === 'favorites-page') {
+    $heartIcon?.classList.add('active-icon');
+  } else {
+    $heartIcon?.classList.remove('active-icon');
+  }
 }
+
+// Footer links: open the page named in data-footer-view, then scroll to the
+// section in data-footer-section (or to the top of the page)
+const $footer = document.querySelector('footer');
+if (!$footer) throw new Error('$footer query failed.');
+
+$footer.addEventListener('click', (event: Event) => {
+  const $link = (event.target as HTMLElement).closest('[data-footer-view]');
+  if (!$link) return;
+  event.preventDefault();
+
+  const $footerLink = $link as HTMLElement;
+  showView($footerLink.dataset.footerView ?? 'home-page');
+
+  const sectionSelector = $footerLink.dataset.footerSection;
+  const $section = sectionSelector
+    ? document.querySelector(sectionSelector)
+    : null;
+  if ($section) {
+    $section.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
 
 // Query for dropdown for log options
 const $dropdownBtn = document.getElementById('log-options');

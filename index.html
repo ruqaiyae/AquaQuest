@@ -1001,6 +1001,20 @@
       </section>
     </div>
 
+    <!-- ComingSoonPage -->
+    <div data-view="coming-soon-page" class="coming-soon-view view hidden">
+      <section class="learn-section">
+        <div class="flex justify learn-title-container">
+          <h2 class="learn-title coming-soon-title">Page coming soon</h2>
+        </div>
+        <div class="flex justify no-record-container">
+          <p class="no-record">
+            We're still working on this page. Please check back soon!
+          </p>
+        </div>
+      </section>
+    </div>
+
     <!-- Footer -->
     <footer>
       <div class="flex flex-wrap foot-container">
@@ -1008,10 +1022,33 @@
           <div>
             <h5 class="flex justify foot-title">Quick Links</h5>
             <div>
-              <p class="flex justify foot-links">Home</p>
-              <p class="flex justify foot-links">Dive Sites</p>
-              <p class="flex justify foot-links">Dive Centers</p>
-              <p class="flex justify foot-links">Weather</p>
+              <a
+                href="#"
+                class="flex justify foot-links"
+                data-footer-view="home-page">
+                Home
+              </a>
+              <a
+                href="#"
+                class="flex justify foot-links"
+                data-footer-view="explore-page"
+                data-footer-section=".explore-dive-sites">
+                Dive Sites
+              </a>
+              <a
+                href="#"
+                class="flex justify foot-links"
+                data-footer-view="explore-page"
+                data-footer-section=".explore-dive-centers">
+                Dive Centers
+              </a>
+              <a
+                href="#"
+                class="flex justify foot-links"
+                data-footer-view="explore-page"
+                data-footer-section=".explore-weather">
+                Weather
+              </a>
             </div>
           </div>
         </div>
@@ -1019,17 +1056,42 @@
           <div>
             <h5 class="flex justify foot-title">About AquaQuest</h5>
             <div>
-              <p class="flex justify foot-links">Our Story</p>
-              <p class="flex justify foot-links">Contact Us</p>
-              <p class="flex justify foot-links">FAQs</p>
+              <a
+                href="#"
+                class="flex justify foot-links"
+                data-footer-view="coming-soon-page">
+                Our Story
+              </a>
+              <a
+                href="#"
+                class="flex justify foot-links"
+                data-footer-view="coming-soon-page">
+                Contact Us
+              </a>
+              <a
+                href="#"
+                class="flex justify foot-links"
+                data-footer-view="coming-soon-page">
+                FAQs
+              </a>
             </div>
           </div>
         </div>
         <div class="foot-col flex justify">
           <div>
             <h5 class="flex justify foot-title">Your Journey</h5>
-            <p class="flex justify foot-links">Certifications</p>
-            <p class="flex justify foot-links">Logbook</p>
+            <a
+              href="#"
+              class="flex justify foot-links"
+              data-footer-view="learn-page">
+              Certifications
+            </a>
+            <a
+              href="#"
+              class="flex justify foot-links"
+              data-footer-view="view-log-page">
+              Logbook
+            </a>
             <p class="flex justify foot-links">Favorites</p>
           </div>
         </div>
@@ -1038,8 +1100,18 @@
         </div>
       </div>
       <div class="flex footer-bottom">
-        <p class="footer-bottom-link">Privacy Policy</p>
-        <p class="footer-bottom-link">Terms &amp; Conditions</p>
+        <a
+          href="#"
+          class="footer-bottom-link"
+          data-footer-view="coming-soon-page">
+          Privacy Policy
+        </a>
+        <a
+          href="#"
+          class="footer-bottom-link"
+          data-footer-view="coming-soon-page">
+          Terms &amp; Conditions
+        </a>
       </div>
     </footer>
     <script src="js/data.js"></script>

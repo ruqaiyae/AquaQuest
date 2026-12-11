@@ -1216,3 +1216,20 @@ body {
   background-size: 0.7rem;
   background-position: left;
 }
+
+/* Styles for footer links */
+.foot-links,
+.footer-bottom-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.foot-links:hover,
+.footer-bottom-link:hover {
+  text-decoration: underline;
+}
+
+/* Styles for ComingSoonPage */
+.coming-soon-title {
+  font-weight: 400;
+}
