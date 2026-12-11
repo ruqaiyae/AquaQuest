@@ -401,6 +401,10 @@ body {
 .foot-logo {
   height: 8rem;
 
+  /* Never wider than its footer column, so it can't cover the links */
+  max-width: 100%;
+  object-fit: contain;
+
   @media screen and (width >= 768px) {
     height: 18rem;
     margin-top: 3rem;
@@ -859,6 +863,11 @@ body {
   padding: 0 1.5rem;
   align-items: center;
 
+  /* Keep the title below the header logo on tablets and small laptops */
+  @media screen and (width >= 768px) {
+    margin-top: 10rem;
+  }
+
   @media screen and (width >= 1200px) {
     margin: 10rem 15rem 3rem 5rem;
   }
@@ -1208,11 +1217,116 @@ body {
 }
 
 .check-mark {
-  background-image: url('/images/checkmark.png');
+  background-image: url('../images/checkmark.png');
   margin: 0;
   padding: 0.3rem 0 0.3rem 1rem;
   list-style: none;
   background-repeat: no-repeat;
   background-size: 0.7rem;
   background-position: left;
+}
+
+/* Styles for footer links */
+.foot-links,
+.footer-bottom-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.foot-links:hover,
+.footer-bottom-link:hover {
+  text-decoration: underline;
+}
+
+/* Styles for ComingSoonPage */
+.coming-soon-title {
+  font-weight: 400;
+}
+
+/* Styles for favorites (heart buttons and FavoritesPage) */
+.fav-btn {
+  background: none;
+  border: none;
+  padding: 0.3rem;
+  color: #6c757d;
+  font-size: 0.8rem;
+
+  @media screen and (width >= 768px) {
+    font-size: 2rem;
+  }
+}
+
+.fav-btn-saved {
+  color: #e63946;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Keep the Favorites title below the header logo */
+.favorites-title-container {
+  @media screen and (width >= 768px) {
+    margin-top: 12rem;
+  }
+}
+
+#favorites-list {
+  width: 70%;
+  margin: 0 auto 3rem;
+  list-style: none;
+  padding: 0 0.8rem;
+}
+
+.favorite-item {
+  justify-content: space-between;
+  align-items: center;
+  color: #6c757d;
+  border: 0.2rem solid #003b73;
+  border-radius: 0.3rem;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+
+  @media screen and (width >= 768px) {
+    border-width: 0.4rem;
+    border-radius: 0.9rem;
+    padding: 1.5rem 3rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.favorite-kind {
+  color: #ff6f61;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  margin: 0.3rem 0;
+
+  @media screen and (width >= 768px) {
+    font-size: 1.5rem;
+  }
+}
+
+.favorite-name {
+  color: #003b73;
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0.3rem 0;
+
+  @media screen and (width >= 768px) {
+    font-size: 2.2rem;
+  }
+}
+
+.favorite-details {
+  font-size: 0.8rem;
+  margin: 0.3rem 0;
+
+  @media screen and (width >= 768px) {
+    font-size: 1.8rem;
+  }
 }

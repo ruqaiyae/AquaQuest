@@ -1,0 +1,250 @@
+{
+  "Egypt": [
+    {
+      "name": "Sharm El Rashed South",
+      "ocean": "Indian Ocean, Red Sea",
+      "location": "Qesm Safaga, Red Sea Governorate",
+      "region": "Africa, Egypt, Red Sea Governorate, Qesm Safaga"
+    },
+    {
+      "name": "White Knight",
+      "ocean": "Africa, Egypt, Sinai, Sharm El Sheikh",
+      "location": "Sharm El Sheikh, Sinai",
+      "region": "Africa, Egypt, Sinai, Sharm El Sheikh"
+    },
+    {
+      "name": "Naama Bay",
+      "ocean": "Indian Ocean, Red Sea",
+      "location": "Sharm El Sheikh, Sinai",
+      "region": "Africa, Egypt, Sinai, Sharm El Sheikh"
+    },
+    {
+      "name": "Caves",
+      "ocean": "Indian Ocean, Red Sea, Gulf Of Aqaba",
+      "location": "Dahab, Sinai",
+      "region": "Africa, Egypt, Sinai, Dahab"
+    },
+    {
+      "name": "Marsa Breka",
+      "ocean": "Indian Ocean, Red Sea",
+      "location": "Sharm El Sheikh, Sinai",
+      "region": "Africa, Egypt, Sinai, Sharm El Sheikh"
+    },
+    {
+      "name": "Shaab Abu Nugar",
+      "ocean": "Red Sea Governorate",
+      "location": "Qesm Hurghada, Red Sea Governorate",
+      "region": "Africa, Egypt, Red Sea Governorate, Qesm Hurghada"
+    },
+    {
+      "name": "Kilo 10",
+      "ocean": "Indian Ocean, Red Sea",
+      "location": "Qesm Al Qoseir, Red Sea Governorate",
+      "region": "Africa, Egypt, Red Sea Governorate, Qesm Al Qoseir"
+    },
+    {
+      "name": "El Sayej",
+      "ocean": "Indian Ocean, Red Sea",
+      "location": "Qesm Hurghada, Red Sea Governorate",
+      "region": "Africa, Egypt, Red Sea Governorate, Qesm Hurghada"
+    },
+    {
+      "name": "Turft El Shahed / Torfet El Shahid",
+      "ocean": "Indian Ocean, Red Sea",
+      "location": "Qesm Hurghada, Red Sea Governorate",
+      "region": "Africa, Egypt, Red Sea Governorate, Qesm Hurghada"
+    },
+    {
+      "name": "Rock Sea",
+      "ocean": "Indian Ocean, Red Sea, Gulf Of Aqaba",
+      "location": "Nuweibaa, Sinai",
+      "region": "Africa, Egypt, Sinai, Nuweibaa"
+    }
+  ],
+  "Indonesia": [
+    {
+      "name": "Barracuda",
+      "ocean": "Pacific Ocean, Banda Sea",
+      "location": "Tolandona, Wakatobi Regency",
+      "region": "Asia, Indonesia, Sulawesi, Wakatobi Regency, Tolandona"
+    },
+    {
+      "name": "Bullocki",
+      "ocean": "Pacific Ocean, Molucca Sea, Gulf Of Tomini",
+      "location": "Waleabahi, Tojo Una-Una",
+      "region": "Asia, Indonesia, Sulawesi, Tojo Una-una, Waleabahi"
+    },
+    {
+      "name": "Fish Wall",
+      "ocean": "Pacific Ocean, Banda Sea",
+      "location": "Binongko, Wakatobi Regency",
+      "region": "Asia, Indonesia, Sulawesi, Wakatobi Regency, Binongko"
+    },
+    {
+      "name": "Eel Valley",
+      "ocean": "Pacific Ocean, Banda Sea",
+      "location": "Tomia, Wakatobi Regency",
+      "region": "Asia, Indonesia, Sulawesi, Wakatobi Regency, Tomia"
+    },
+    {
+      "name": "Pangugalaya",
+      "ocean": "Pacific Ocean, Flores Sea, Selayar Strait",
+      "location": "Sulawesi, Indonesia",
+      "region": "Asia, Indonesia, Sulawesi"
+    },
+    {
+      "name": "Kingstownwall",
+      "ocean": "Pacific Ocean, Molucca Sea, Gulf Of Tomini",
+      "location": "Unauna, Tojo Una-Una",
+      "region": "Asia, Indonesia, Sulawesi, Tojo Una-una, Unauna"
+    },
+    {
+      "name": "Tabularasa Wreck",
+      "ocean": "Pacific Ocean",
+      "location": "Pramuka Island, Kepulauan Seribu",
+      "region": "Asia, Indonesia, Java, Jakarta, Kepulauan Seribu, Pramuka Island"
+    },
+    {
+      "name": "Ali Reef",
+      "ocean": "Pacific Ocean, Banda Sea",
+      "location": "Tomia, Wakatobi Regency",
+      "region": "Asia, Indonesia, Sulawesi, Wakatobi Regency, Tomia"
+    },
+    {
+      "name": "Flasher Beach",
+      "ocean": "Pacific Ocean, Arafura Sea",
+      "location": "Aiduma Island, West Papua",
+      "region": "Asia, Indonesia, West Papua, Aiduma Island"
+    },
+    {
+      "name": "Loe Rao Point",
+      "ocean": "Pacific Ocean",
+      "location": "Bau Island, Morotai Island",
+      "region": "Asia, Indonesia, Maluku, Morotai Island, Bau Island"
+    }
+  ],
+  "Philippines": [
+    {
+      "name": "Garden Eel Plaza",
+      "ocean": "Pacific Ocean, Camotes Sea, Cebu Strait",
+      "location": "Sumilon Island, Cebu ",
+      "region": "Asia, Philippines, Visayas, Cebu , Sumilon Island"
+    },
+    {
+      "name": "The Cave Cathedral",
+      "ocean": "Pacific Ocean, Visayan Sea",
+      "location": "Gato Island, Cebu ",
+      "region": "Asia, Philippines, Visayas, Cebu , Gato Island"
+    },
+    {
+      "name": "Okikawa Maru",
+      "ocean": "Pacific Ocean, Sulu Sea, Coron Bay",
+      "location": "Dicoayan, Palawan",
+      "region": "Asia, Philippines, Luzon, Palawan, Dicoayan"
+    },
+    {
+      "name": "Japanese Ship Wreck",
+      "ocean": "Pacific Ocean, Visayan Sea",
+      "location": "Malapascua Island, Cebu ",
+      "region": "Asia, Philippines, Visayas, Cebu , Malapascua Island"
+    },
+    {
+      "name": "Fish Bowl",
+      "ocean": "Pacific Ocean, South China Sea, Verde Island Passage",
+      "location": "Puerto Galera, Mindoro",
+      "region": "Asia, Philippines, Luzon, Mindoro, Puerto Galera"
+    },
+    {
+      "name": "Anchor Ridge",
+      "ocean": "Pacific Ocean, South China Sea, Verde Island Passage",
+      "location": "Culebra, Marikaban",
+      "region": "Asia, Philippines, Luzon, Batangas, Mabini, Anilao, Marikaban, Culebra"
+    },
+    {
+      "name": "Paradise",
+      "ocean": "Pacific Ocean, South China Sea",
+      "location": "Cadlao, El Nido",
+      "region": "Asia, Philippines, Luzon, Palawan, El Nido, Cadlao"
+    },
+    {
+      "name": "Daquit Shoal",
+      "ocean": "Pacific Ocean, Bohol Sea",
+      "location": "Siquijor, Visayas",
+      "region": "Asia, Philippines, Visayas, Siquijor"
+    },
+    {
+      "name": "Martina&#039;s Place",
+      "ocean": "Pacific Ocean, Bohol Sea",
+      "location": "Bohol Island, Visayas",
+      "region": "Asia, Philippines, Visayas, Bohol Island"
+    },
+    {
+      "name": "Apo 29",
+      "ocean": "Pacific Ocean, Sulu Sea, Mindoro Strait",
+      "location": "Apo Island, Dauin",
+      "region": "Asia, Philippines, Visayas, Negros, Negros Oriental, Dauin, Apo Island"
+    }
+  ],
+  "Australia": [
+    {
+      "name": "The Steps",
+      "ocean": "Pacific Ocean, Tasman Sea",
+      "location": "Sydney, New South Wales",
+      "region": "Oceania, Australia, New South Wales, Sydney"
+    },
+    {
+      "name": "Upolu Cay",
+      "ocean": "Pacific Ocean, Coral Sea",
+      "location": "Great Barrier Reef, Queensland",
+      "region": "Oceania, Australia, Queensland, Great Barrier Reef"
+    },
+    {
+      "name": "Batt Reef",
+      "ocean": "Pacific Ocean, Coral Sea",
+      "location": "Great Barrier Reef, Queensland",
+      "region": "Oceania, Australia, Queensland, Great Barrier Reef"
+    },
+    {
+      "name": "Stead Passage",
+      "ocean": "Pacific Ocean, Coral Sea",
+      "location": "Great Barrier Reef, Queensland",
+      "region": "Oceania, Australia, Queensland, Great Barrier Reef"
+    },
+    {
+      "name": "No Name Reef",
+      "ocean": "Pacific Ocean, Coral Sea",
+      "location": "Great Barrier Reef, Queensland",
+      "region": "Oceania, Australia, Queensland, Great Barrier Reef"
+    },
+    {
+      "name": "Clifton Gardens",
+      "ocean": "Pacific Ocean, Tasman Sea",
+      "location": "Sydney, New South Wales",
+      "region": "Oceania, Australia, New South Wales, Sydney"
+    },
+    {
+      "name": "Reef Walks",
+      "ocean": "Pacific Ocean, Coral Sea",
+      "location": "Queensland, Australia",
+      "region": "Oceania, Australia, Queensland"
+    },
+    {
+      "name": "Bawley Point",
+      "ocean": "Pacific Ocean",
+      "location": "New South Wales, Australia",
+      "region": "Oceania, Australia, New South Wales"
+    },
+    {
+      "name": "The Docks",
+      "ocean": "Pacific Ocean, Tasman Sea",
+      "location": "Beecroft Peninsula, New South Wales",
+      "region": "Oceania, Australia, New South Wales, Beecroft Peninsula"
+    },
+    {
+      "name": "Flare Point",
+      "ocean": "Pacific Ocean, Coral Sea",
+      "location": "Great Barrier Reef, Queensland",
+      "region": "Oceania, Australia, Queensland, Great Barrier Reef"
+    }
+  ]
+}
