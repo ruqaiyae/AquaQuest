@@ -3,6 +3,7 @@ interface Data {
   logs: DiveLog[];
   editing: null | DiveLog;
   nextEntryId: number;
+  favorites: Favorite[];
 }
 
 const data: Data = readData();
@@ -16,11 +17,15 @@ function writeData(): void {
 function readData(): Data {
   const stringJSON = localStorage.getItem('dataJSON');
   if (stringJSON) {
-    return JSON.parse(stringJSON);
+    const savedData = JSON.parse(stringJSON);
+    // Data saved before favorites existed has no favorites list yet
+    if (!Array.isArray(savedData.favorites)) savedData.favorites = [];
+    return savedData;
   }
   return {
     logs: [],
     editing: null,
     nextEntryId: 1,
+    favorites: [],
   };
 }

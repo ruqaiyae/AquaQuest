@@ -52,10 +52,7 @@ function swapView(eventTarget: HTMLAnchorElement): void {
       }
     }
   } else if (eventTarget === $heartIcon) {
-    $heartIcon.classList.remove('hidden');
-    for (let i = 0; i < $view.length; i++) {
-      $view[i].classList.add('hidden');
-    }
+    showView('favorites-page');
   } else if (eventTarget === $userIcon) {
     // There are no accounts yet, so the profile icon opens "Page coming soon"
     showView('coming-soon-page');
@@ -82,6 +79,7 @@ function showView(viewName: string): void {
   }
   if (viewName === 'favorites-page') {
     $heartIcon?.classList.add('active-icon');
+    renderFavorites();
   } else {
     $heartIcon?.classList.remove('active-icon');
   }
@@ -377,12 +375,12 @@ function fetchData(country: string): void {
   if (country === 'default') {
     showTableMessage(
       $siteTbody,
-      4,
+      5,
       'Select a country to view Dive Sites Information',
     );
     showTableMessage(
       $centerTbody,
-      3,
+      4,
       'Select a country to view Dive Centers Information',
     );
     showTableMessage(
@@ -393,8 +391,8 @@ function fetchData(country: string): void {
     return;
   }
 
-  showTableMessage($siteTbody, 4, 'Loading dive sites...');
-  showTableMessage($centerTbody, 3, 'Loading dive centers...');
+  showTableMessage($siteTbody, 5, 'Loading dive sites...');
+  showTableMessage($centerTbody, 4, 'Loading dive centers...');
   showTableMessage($weatherTbody, 7, 'Loading weather...');
 
   // These are not awaited one after another, so a slow dive centers
@@ -548,7 +546,7 @@ async function loadDiveSites(country: string): Promise<void> {
   } catch (error) {
     console.error(error);
     if (country !== latestCountry) return;
-    showTableMessage($siteTbody, 4, errorMessage('Dive sites', error));
+    showTableMessage($siteTbody, 5, errorMessage('Dive sites', error));
   }
 }
 
@@ -561,7 +559,7 @@ async function loadDiveCenters(country: string): Promise<void> {
   } catch (error) {
     console.error(error);
     if (country !== latestCountry) return;
-    showTableMessage($centerTbody, 3, errorMessage('Dive centers', error));
+    showTableMessage($centerTbody, 4, errorMessage('Dive centers', error));
   }
 }
 
@@ -569,9 +567,10 @@ async function loadDiveCenters(country: string): Promise<void> {
 function renderDiveSites(diveSitesData: SiteData[]): void {
   if (!$siteTbody) throw new Error('$siteTbody query failed');
   $siteTbody.textContent = '';
+  shownSites = diveSitesData;
 
   if (diveSitesData.length === 0) {
-    showTableMessage($siteTbody, 4, 'No dive sites found for this country.');
+    showTableMessage($siteTbody, 5, 'No dive sites found for this country.');
     return;
   }
 
@@ -601,16 +600,20 @@ function renderDiveSites(diveSitesData: SiteData[]): void {
 
     const $tdRegion = document.createElement('td');
     $tdRegion.textContent = diveSites.region;
-    $tdRegion.className = 'site-tbody-data border-right';
+    $tdRegion.className = 'site-tbody-data';
+
+    const $tdHeart = renderHeartCell('site', diveSites, i);
+    $tdHeart.className = 'site-tbody-data border-right';
 
     if (i === lastIndex - 1) {
       $tdSiteName.classList.add('border-bottom');
       $tdOcean.classList.add('border-bottom');
       $tdLocation.classList.add('border-bottom');
       $tdRegion.classList.add('border-bottom');
+      $tdHeart.classList.add('border-bottom');
     }
 
-    $tr.append($tdSiteName, $tdOcean, $tdLocation, $tdRegion);
+    $tr.append($tdSiteName, $tdOcean, $tdLocation, $tdRegion, $tdHeart);
     $siteTbody.appendChild($tr);
   }
 }
@@ -619,11 +622,12 @@ function renderDiveSites(diveSitesData: SiteData[]): void {
 function renderDiveCenters(diveCentersData: CentersData[]): void {
   if (!$centerTbody) throw new Error('$centerTbody query failed');
   $centerTbody.textContent = '';
+  shownCenters = diveCentersData;
 
   if (diveCentersData.length === 0) {
     showTableMessage(
       $centerTbody,
-      3,
+      4,
       'No dive centers found for this country.',
     );
     return;
@@ -650,15 +654,19 @@ function renderDiveCenters(diveCentersData: CentersData[]): void {
 
     const $tdType = document.createElement('td');
     $tdType.textContent = diveCenters.type;
-    $tdType.className = 'center-tbody-data border-right';
+    $tdType.className = 'center-tbody-data';
+
+    const $tdHeart = renderHeartCell('center', diveCenters, i);
+    $tdHeart.className = 'center-tbody-data border-right';
 
     if (i === lastIndex - 1) {
       $tdCenterName.classList.add('border-bottom');
       $tdLocation.classList.add('border-bottom');
       $tdType.classList.add('border-bottom');
+      $tdHeart.classList.add('border-bottom');
     }
 
-    $tr.append($tdCenterName, $tdLocation, $tdType);
+    $tr.append($tdCenterName, $tdLocation, $tdType, $tdHeart);
     $centerTbody.appendChild($tr);
   }
 }
@@ -1282,3 +1290,179 @@ $deleteLogBtn.addEventListener('click', () => {
 
   swapLogView('viewLogView');
 });
+
+// ---------- Favorites ----------
+
+// A saved favorite keeps the whole row, so the Favorites page can show it
+// without calling the APIs again
+type Favorite =
+  | { kind: 'site'; item: SiteData }
+  | { kind: 'center'; item: CentersData };
+
+// The rows currently shown in the Explore tables, so a heart button can
+// find the data for its row
+let shownSites: SiteData[] = [];
+let shownCenters: CentersData[] = [];
+
+// Two favorites are the same if they have the same kind, name and location
+function favoriteId(
+  kind: string,
+  item: { name: string; location: string },
+): string {
+  return `${kind}|${item.name}|${item.location}`;
+}
+
+function isFavorite(
+  kind: string,
+  item: { name: string; location: string },
+): boolean {
+  const id = favoriteId(kind, item);
+  for (let i = 0; i < data.favorites.length; i++) {
+    if (favoriteId(data.favorites[i].kind, data.favorites[i].item) === id) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Save the item if it isn't a favorite yet, otherwise remove it
+function toggleFavorite(favorite: Favorite): void {
+  const id = favoriteId(favorite.kind, favorite.item);
+  const index = data.favorites.findIndex(
+    (saved) => favoriteId(saved.kind, saved.item) === id,
+  );
+  if (index === -1) {
+    data.favorites.push(favorite);
+  } else {
+    data.favorites.splice(index, 1);
+  }
+  writeData();
+  updateHeartButtons();
+  renderFavorites();
+}
+
+// Show a filled heart for favorites and an outline heart for the rest
+function setHeartButton(
+  $button: HTMLElement,
+  saved: boolean,
+  name: string,
+): void {
+  const $icon = $button.querySelector('i');
+  if ($icon) {
+    $icon.className = saved ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+  }
+  $button.classList.toggle('fav-btn-saved', saved);
+  $button.setAttribute('aria-pressed', String(saved));
+  $button.setAttribute(
+    'aria-label',
+    saved ? `Remove ${name} from favorites` : `Save ${name} to favorites`,
+  );
+}
+
+// Create the table cell with the heart button for one row
+function renderHeartCell(
+  kind: 'site' | 'center',
+  item: SiteData | CentersData,
+  index: number,
+): HTMLTableCellElement {
+  const $td = document.createElement('td');
+  const $button = document.createElement('button');
+  $button.type = 'button';
+  $button.className = 'fav-btn cursor';
+  $button.dataset.kind = kind;
+  $button.dataset.index = String(index);
+  $button.appendChild(document.createElement('i'));
+  setHeartButton($button, isFavorite(kind, item), item.name);
+  $td.appendChild($button);
+  return $td;
+}
+
+// Refresh every heart in the Explore tables (for example after a favorite
+// was removed on the Favorites page)
+function updateHeartButtons(): void {
+  const $buttons = document.querySelectorAll('.cards .fav-btn');
+  for (let i = 0; i < $buttons.length; i++) {
+    const $button = $buttons[i] as HTMLElement;
+    const index = Number($button.dataset.index);
+    const item =
+      $button.dataset.kind === 'site' ? shownSites[index] : shownCenters[index];
+    if (item) {
+      setHeartButton(
+        $button,
+        isFavorite($button.dataset.kind ?? '', item),
+        item.name,
+      );
+    }
+  }
+}
+
+// Heart buttons in the Explore tables (one listener per table body)
+$siteTbody.addEventListener('click', (event: Event) => {
+  const $button = (event.target as HTMLElement).closest('.fav-btn');
+  if (!$button) return;
+  const site = shownSites[Number(($button as HTMLElement).dataset.index)];
+  if (site) toggleFavorite({ kind: 'site', item: site });
+});
+
+$centerTbody.addEventListener('click', (event: Event) => {
+  const $button = (event.target as HTMLElement).closest('.fav-btn');
+  if (!$button) return;
+  const center = shownCenters[Number(($button as HTMLElement).dataset.index)];
+  if (center) toggleFavorite({ kind: 'center', item: center });
+});
+
+// Fill the Favorites page, or show "No favorites yet." if it's empty
+const $favoritesList = document.querySelector('#favorites-list');
+const $noFavorites = document.querySelector('.no-favorites');
+if (!$favoritesList) throw new Error('$favoritesList query failed.');
+if (!$noFavorites) throw new Error('$noFavorites query failed.');
+
+function renderFavorites(): void {
+  if (!$favoritesList || !$noFavorites) return;
+  $favoritesList.textContent = '';
+
+  if (data.favorites.length === 0) {
+    $noFavorites.classList.remove('hidden');
+    return;
+  }
+  $noFavorites.classList.add('hidden');
+
+  for (let i = 0; i < data.favorites.length; i++) {
+    const favorite = data.favorites[i];
+
+    const $li = document.createElement('li');
+    $li.className = 'flex favorite-item';
+
+    const $content = document.createElement('div');
+    $content.className = 'favorite-content';
+
+    const $kind = document.createElement('p');
+    $kind.className = 'favorite-kind';
+    $kind.textContent = favorite.kind === 'site' ? 'Dive Site' : 'Dive Center';
+
+    const $name = document.createElement('p');
+    $name.className = 'favorite-name';
+    $name.textContent = favorite.item.name;
+
+    const $details = document.createElement('p');
+    $details.className = 'favorite-details';
+    if (favorite.kind === 'site') {
+      $details.textContent = `${favorite.item.location} (${favorite.item.ocean})`;
+    } else {
+      $details.textContent = `${favorite.item.location} (${favorite.item.type})`;
+    }
+
+    $content.append($kind, $name, $details);
+
+    // A filled heart that removes this favorite when clicked
+    const $remove = document.createElement('button');
+    $remove.type = 'button';
+    $remove.className = 'fav-btn fav-btn-saved cursor';
+    $remove.appendChild(document.createElement('i'));
+    setHeartButton($remove, true, favorite.item.name);
+    $remove.addEventListener('click', () => toggleFavorite(favorite));
+
+    $li.append($content, $remove);
+    $favoritesList.appendChild($li);
+  }
+}
