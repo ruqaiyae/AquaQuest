@@ -1212,7 +1212,7 @@ body {
 }
 
 .check-mark {
-  background-image: url('/images/checkmark.png');
+  background-image: url('../images/checkmark.png');
   margin: 0;
   padding: 0.3rem 0 0.3rem 1rem;
   list-style: none;
