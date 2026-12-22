@@ -1,6 +1,6 @@
 # 🌊 AquaQuest – Discover Scuba Diving Sites & Centers
 
-AquaQuest is a **frontend web application** designed for scuba diving enthusiasts to explore and discover diving sites and centers across the globe. With real-time weather information and an intuitive interface, users can easily search for diving locations, log their dives, view their logbook, and find information on scuba certifications.
+AquaQuest is a **frontend web application** designed for scuba diving enthusiasts to explore and discover diving sites and centers across the globe. With a 16-day weather forecast and an intuitive interface, users can easily search for diving locations, log their dives, view their logbook, save their favorites, and find information on scuba certifications.
 
 &nbsp;
 
@@ -15,17 +15,17 @@ Navigate AquaQuest effortlessly to find the best scuba diving locations worldwid
 #### 1️⃣ Explore Diving Sites
 
 - Visit the AquaQuest Explore page.
-- Enter a country name in the search bar.
+- Choose a country from the dropdown (popular countries are at the top) and click Explore.
 - Browse a list of diving sites with relevant details.
 
 #### 2️⃣ Discover Scuba Centers
 
-- Search for scuba diving centers within the selected country.
+- See scuba diving centers in the selected country.
 - View center details to find the perfect dive experience.
 
 #### 3️⃣ Check Weather Conditions
 
-- Get real-time weather updates for selected dive sites.
+- See a 16-day daily weather forecast for the selected country.
 - Plan dives accordingly for safety and enjoyment.
 
 #### 4️⃣ Log Your Dives
@@ -43,6 +43,11 @@ Navigate AquaQuest effortlessly to find the best scuba diving locations worldwid
 - Explore different scuba diving certifications.
 - Get guidance on choosing the right certification level.
 
+#### 7️⃣ Save Your Favorites
+
+- Click the heart next to a dive site or dive center to save it.
+- Open the Favorites page from the heart icon in the menu to view or remove saved items.
+
 &nbsp;
 
 ## ✨ Features
@@ -51,19 +56,19 @@ Navigate AquaQuest effortlessly to find the best scuba diving locations worldwid
 
 🏝️ **Scuba Diving Centers** – Locate professional diving centers by country.
 
-🌤 **Weather Integration** – View real-time weather updates at dive locations.
+🌤 **Weather Integration** – View a 16-day forecast for the selected country.
 
 📍 **User-Friendly Interface** – Easy navigation and search functionality.
 
 📖 **Dive Logbook** – Record and review past dives.
+
+🔖 **Bookmark Favorites** – Save your favorite dive sites and centers.
 
 📚 **Certification Guide** – Learn about different scuba certifications.
 
 &nbsp;
 
 ## 🚀 Future Enhancements
-
-🔖 **Bookmark Favorites** – Save your favorite dive sites and centers.
 
 📆 **Dive Planning Tool** – Schedule and plan diving trips.
 
@@ -92,6 +97,8 @@ Navigate AquaQuest effortlessly to find the best scuba diving locations worldwid
 - [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api)
 - [Open Meteo API](https://open-meteo.com/en/docs)
 
+**Note on API limits:** the dive site and dive center APIs run on free plans with a small number of requests. Results for Australia, Egypt, Indonesia and Philippines are saved in the `data` folder, so they don't use any API requests. Other countries may show a message when the limit is reached.
+
 &nbsp;
 
 ## 📦 Installation & Setup
@@ -103,19 +110,39 @@ git clone https://github.com/ruqaiyae/AquaQuest.git
 cd AquaQuest
 ```
 
+### Install the development tools:
+
+```
+npm install
+```
+
+### Compile the TypeScript (after changing files in `ts`):
+
+```
+npx tsc
+```
+
+### Start a local server:
+
+```
+python3 -m http.server 8080
+```
+
+Then open [http://localhost:8080](http://localhost:8080). Opening `index.html` directly won't load the saved country data.
+
 &nbsp;
 
 ## 🛠 Feature Requests & Bug Reports
 
-• [Request a Feature](https://github.com/ruqaiyae/MemorEase/issues/new?template=new-feature.md)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• [Submit a Design Suggestion](https://github.com/ruqaiyae/MemorEase/issues/new?template=design-update.md)
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• [Report a Bug](https://github.com/ruqaiyae/MemorEase/issues/new?template=bug-fix.md)
+• [Request a Feature](https://github.com/ruqaiyae/AquaQuest/issues/new?template=new-feature.md)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• [Submit a Design Suggestion](https://github.com/ruqaiyae/AquaQuest/issues/new?template=design-update.md)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• [Report a Bug](https://github.com/ruqaiyae/AquaQuest/issues/new?template=bug-fix.md)
 
 &nbsp;
 
 ## 📩 Contact
 
 • Email: ruqaiyaelectricwala@gmail.com &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-• [LinkedIn](https://www.linkedin.com/in/ruqaiya-electricwala")
+• [LinkedIn](https://www.linkedin.com/in/ruqaiya-electricwala)
 
 &nbsp;
